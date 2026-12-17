@@ -5,7 +5,7 @@ This repository provides analysis code for the study "Seasonal Mismatch Characte
 ## Contents
 
 - `codes/`: Python scripts for flash flood susceptibility, flash flood risk, zonal area statistics, and risk-susceptibility mismatch processing
-- `notebooks/`: model-building, SHAP analysis, and robustness-check notebooks
+- `notebooks/`: random forest model development, SHAP analysis, and harmonic-mean sensitivity analysis
 - `config/`: example workflow configuration
 - `requirements.txt`: Python dependencies
 
@@ -25,9 +25,11 @@ Here, FFS denotes flash flood susceptibility and FFR denotes flash flood risk. T
 
 The repository also includes the following notebooks:
 
-- `notebooks/01_model_building.ipynb`: random-forest model building and evaluation
-- `notebooks/06_shap_analysis.ipynb`: SHAP-based model interpretation
-- `notebooks/07_robustness_checks.ipynb`: robustness checks for mismatch results using weighted arithmetic-mean and harmonic-mean alternatives
+- [`01_model_building.ipynb`](notebooks/01_model_building.ipynb) covers random forest model training and performance evaluation (Fig. 2).
+- [`06_shap_analysis.ipynb`](notebooks/06_shap_analysis.ipynb) explains model predictions using SHAP (Fig. 4).
+- [`07_robustness_checks.ipynb`](notebooks/07_robustness_checks.ipynb) computes monthly FFS–FFR mismatch maps and area statistics for China and six geomorphic regions using the harmonic mean (Fig. S1).
+
+The five-weight geometric-mean sensitivity analysis shown in Fig. S2 is not included in this release.
 
 ## Local execution
 
@@ -35,7 +37,7 @@ Keep `config/workflow.example.json` as the public template. To run the workflow 
 
 The scripts do not use `workflow.example.json` directly. They require `config/workflow.local.json` or an explicit `--config` path.
 
-`notebooks/07_robustness_checks.ipynb` does not parse `workflow.example.json` automatically. The added `robustness_checks` block in the example configuration is provided as a path template so the same local inputs can be copied into the notebook's first code cell before execution.
+For the harmonic-mean analysis (Fig. S1), set the paths to the 12 monthly FFS climatology rasters (`FFS_MEAN_DIR`), annual population rasters (`POP_DIR`), and geomorphic region shapefile (`REGION_SHP`) in the first code cell of `07_robustness_checks.ipynb`. The `robustness_checks` section of `config/workflow.example.json` provides a template. The notebook does not read the configuration file automatically.
 
 ## Environment
 
